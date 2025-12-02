@@ -1,0 +1,52 @@
+public class BankAccount {
+    /*attributes
+    accountNumber,
+    balance*/
+    private  int accountNumber;
+   private long balance;
+    /*methods
+    * deposit(), withdraw(), getBalance()
+    */
+    public void deposit(long amount) {
+        if (amount <= 0) {
+            System.out.println("Invalid deposit amount.");
+            return;
+        }
+        balance += amount;
+        System.out.println("Deposited: " + amount);
+    }
+
+    public void withdraw(long amount) {
+        if (amount <= 0) {
+            System.out.println("Invalid withdrawal amount.");
+            return;
+        }
+
+        if (balance < amount) {
+            System.out.println("Insufficient funds.");
+            return;
+        }
+
+        balance -= amount;
+        System.out.println("Withdrawn: " + amount);
+    }
+
+    public long getBalance() {
+        return balance;
+    }
+
+    public int getAccountNumber() {
+        return accountNumber;
+    }
+
+    public static void main(String[] args) {
+        BankAccount acc=new BankAccount();
+        acc.accountNumber = 1232342556;
+        System.out.println(acc.getAccountNumber());
+        acc.balance=123124;
+        System.out.println(acc.getBalance());
+        acc.deposit(1234);
+        acc.withdraw(1000);
+        System.out.println("The balance is : "+acc.getBalance());
+    }
+}
