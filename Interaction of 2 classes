@@ -1,0 +1,65 @@
+import java.util.ArrayList;
+//interaction of 2 classes
+class Book { // Not public since this is not the file's main class
+    private String title;
+    private String author;
+
+    public Book(String title, String author) {
+        this.title = title;
+        this.author = author;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+}
+
+public class LibrarySystem {
+
+    private ArrayList<Book> books = new ArrayList<>();
+
+    public void addBook(Book book) {
+        books.add(book);
+        System.out.println("Added: " + book.getTitle());
+    }
+
+    public void removeBook(Book book) {
+        if (books.remove(book)) {
+            System.out.println("Removed: " + book.getTitle());
+        } else {
+            System.out.println("Book not found!");
+        }
+    }
+
+    public void searchByAuthor(String author) {
+        boolean found = false;
+        for (Book b : books) {
+            if (b.getAuthor().equalsIgnoreCase(author)) {
+                System.out.println("Found: " + b.getTitle());
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("No books by " + author);
+        }
+    }
+
+    public static void main(String[] args) {
+        LibrarySystem lib = new LibrarySystem();
+
+        Book b1 = new Book("Harry Potter", "J.K. Rowling");
+        Book b2 = new Book("The Hobbit", "J.R.R. Tolkien");
+
+        lib.addBook(b1);
+        lib.addBook(b2);
+
+        lib.searchByAuthor("J.R.R. Tolkien");
+
+        lib.removeBook(b2);
+        lib.searchByAuthor("J.R.R. Tolkien");
+    }
+}
