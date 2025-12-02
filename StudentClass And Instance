@@ -1,0 +1,39 @@
+import java.util.ArrayList;
+import java.util.List;
+
+public class Student {
+    //attributes
+    private ArrayList<String> course=new ArrayList<>();
+
+    //methods
+    public void addcourse(String cos){
+        if(cos==null && cos.isBlank()){
+            System.out.println("Invalid course entered");
+        }
+        if(course.contains(cos)){
+            System.out.println("Already present");
+        }
+        course.add(cos);
+    }
+    public double calculateGPA() {
+        int count = course.size();
+
+        if (count == 0) {
+            System.out.println("No courses enrolled yet.");
+            return 0.0;
+        }
+
+        if (count == 1) {
+            return 10.0;
+        }
+
+        double gpa = 7 + (0.3 * count);
+
+        if (gpa > 10)
+            gpa = 10.0;
+
+        return gpa;
+    }
+
+
+}
