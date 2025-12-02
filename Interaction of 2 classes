@@ -18,8 +18,7 @@ class Book { // Not public since this is not the file's main class
     }
 }
 
-public class LibrarySystem {
-
+ class Library {
     private ArrayList<Book> books = new ArrayList<>();
 
     public void addBook(Book book) {
@@ -49,7 +48,7 @@ public class LibrarySystem {
     }
 
     public static void main(String[] args) {
-        LibrarySystem lib = new LibrarySystem();
+        Library lib = new Library();
 
         Book b1 = new Book("Harry Potter", "J.K. Rowling");
         Book b2 = new Book("The Hobbit", "J.R.R. Tolkien");
